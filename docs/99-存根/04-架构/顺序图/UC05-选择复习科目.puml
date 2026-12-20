@@ -1,0 +1,48 @@
+@startuml
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam classAttributeIconSize 0
+skinparam ArrowColor #28589E
+skinparam ArrowFontColor #183154
+skinparam BackgroundColor white
+skinparam DefaultFontColor #182E4A
+skinparam sequenceMessageAlign center
+skinparam ParticipantPadding 10
+skinparam TitleFontSize 19
+skinparam TitleFontColor #104EB0
+skinparam Padding 6
+skinparam stereotypeFontSize 12
+skinparam classBackgroundColor #F0F6FF
+skinparam classBorderColor #567CAF
+skinparam activityBackgroundColor #EBF5FF
+skinparam activityBorderColor #4675AD
+skinparam objectBackgroundColor #EFF7FF
+skinparam objectBorderColor #3864A1
+skinparam usecaseBackgroundColor #F3F7FF
+skinparam usecaseBorderColor #567CAF
+skinparam participantBackgroundColor #EDF5FF
+skinparam participantBorderColor #4675AD
+title UC05   选择复习科目  /  顺序图
+actor 学生 as A
+participant "Exams / App" as B
+participant "PlanningController" as C
+participant "DraftService" as D
+participant "DraftRepository" as E
+autonumber
+A -> B : 勾选、全选或取消一门考试
+B -> C : PUT /planning-input
+C -> D : replacePlanningInput\n→ replace
+alt 保存时考试集合一致
+D -> E : 核对全量 ID，\n保存 selected 和其余输入
+E --> D : 返回读取或写入结果
+D --> C : 组装响应
+C --> B : 200，返回完整草稿
+B --> A : 更新参与范围，\n取消勾选仍保留知识点
+else 提交时考试集合已变化
+D --> C : 校验或业务异常
+C --> B : 409 EXAM_SET_CHANGED，\n提示重新加载
+B --> A : 提示修正或重试
+end
+@enduml

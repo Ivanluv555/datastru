@@ -1,0 +1,47 @@
+@startuml
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam classAttributeIconSize 0
+skinparam ArrowColor #28589E
+skinparam ArrowFontColor #183154
+skinparam BackgroundColor white
+skinparam DefaultFontColor #182E4A
+skinparam sequenceMessageAlign center
+skinparam ParticipantPadding 10
+skinparam TitleFontSize 19
+skinparam TitleFontColor #104EB0
+skinparam Padding 6
+skinparam stereotypeFontSize 12
+skinparam classBackgroundColor #F0F6FF
+skinparam classBorderColor #567CAF
+skinparam activityBackgroundColor #EBF5FF
+skinparam activityBorderColor #4675AD
+skinparam objectBackgroundColor #EFF7FF
+skinparam objectBorderColor #3864A1
+skinparam usecaseBackgroundColor #F3F7FF
+skinparam usecaseBorderColor #567CAF
+skinparam participantBackgroundColor #EDF5FF
+skinparam participantBorderColor #4675AD
+title 持久化实体与联系
+hide circle
+entity "考试" as e {
+  * 考试编号
+  --
+  科目、日期、学分、占比
+  勾选、平时估分、卷面估分、总评线
+}
+entity "知识点" as t {
+  * 知识点编号
+  --
+  名称、耗时、预计卷面增益
+}
+entity "当前规划设置" as s {
+  * 固定编号 1
+  --
+  时间预算、策略
+}
+e ||--o{ t : 拥有
+note right of s : 全局单例，作用于当前勾选集合。\n无实体外键，方案按需计算。
+@enduml

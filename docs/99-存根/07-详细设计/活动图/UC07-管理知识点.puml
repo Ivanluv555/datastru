@@ -1,0 +1,50 @@
+@startuml
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam classAttributeIconSize 0
+skinparam ArrowColor #28589E
+skinparam ArrowFontColor #183154
+skinparam BackgroundColor white
+skinparam DefaultFontColor #182E4A
+skinparam sequenceMessageAlign center
+skinparam ParticipantPadding 10
+skinparam TitleFontSize 19
+skinparam TitleFontColor #104EB0
+skinparam Padding 6
+skinparam stereotypeFontSize 12
+skinparam classBackgroundColor #F0F6FF
+skinparam classBorderColor #567CAF
+skinparam activityBackgroundColor #EBF5FF
+skinparam activityBorderColor #4675AD
+skinparam objectBackgroundColor #EFF7FF
+skinparam objectBorderColor #3864A1
+skinparam usecaseBackgroundColor #F3F7FF
+skinparam usecaseBorderColor #567CAF
+skinparam participantBackgroundColor #EDF5FF
+skinparam participantBorderColor #4675AD
+title UC07   管理知识点  /  活动图
+start
+:在准备规划中选定科目;
+:行内提交名称、耗时、卷面增益;
+if (取消操作？) then (是)
+:保留原数据;
+stop
+else (否)
+endif
+if (删除已有行？) then (是)
+:核对归属并删除指定行;
+:更新表格，重新汇总;
+stop
+else (否)
+endif
+if (名称唯一且两项数字合法？) then (是)
+:区分新增和修改;
+:提交并回读记录;
+:更新表格和总耗时；删除须确认，\n成功后移除;
+else (否)
+:409，保留编辑行供修改;
+endif
+stop
+@enduml

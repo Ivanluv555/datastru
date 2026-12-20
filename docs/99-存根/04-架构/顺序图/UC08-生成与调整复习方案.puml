@@ -1,0 +1,54 @@
+@startuml
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam classAttributeIconSize 0
+skinparam ArrowColor #28589E
+skinparam ArrowFontColor #183154
+skinparam BackgroundColor white
+skinparam DefaultFontColor #182E4A
+skinparam sequenceMessageAlign center
+skinparam ParticipantPadding 10
+skinparam TitleFontSize 19
+skinparam TitleFontColor #104EB0
+skinparam Padding 6
+skinparam stereotypeFontSize 12
+skinparam classBackgroundColor #F0F6FF
+skinparam classBorderColor #567CAF
+skinparam activityBackgroundColor #EBF5FF
+skinparam activityBorderColor #4675AD
+skinparam objectBackgroundColor #EFF7FF
+skinparam objectBorderColor #3864A1
+skinparam usecaseBackgroundColor #F3F7FF
+skinparam usecaseBorderColor #567CAF
+skinparam participantBackgroundColor #EDF5FF
+skinparam participantBorderColor #4675AD
+title UC08   生成与调整复习方案  /  顺序图
+actor 学生 as A
+participant "Settings / App" as B
+participant "PlanningController" as C
+participant "CalculationService" as D
+participant "ReviewPlanner" as E
+autonumber
+A -> B : 核对预算与目标，等待草稿保存
+B -> C : POST /plans/calculate
+C -> D : calculatePlan → calculate
+alt 估分齐全且快照有效
+D -> E : solve：科内选项、科间合并与回溯
+E --> D : 返回候选路径
+D --> C : 组装响应
+C --> B : 200，返回分配、总评及学分
+B --> A : 展示取舍，\n调整后用新快照替换原结果
+else 快照 ID 重复或没有知识点
+D --> C : 校验或业务异常
+C --> B : 400，定位错误并返回修改
+B --> A : 提示修正或重试
+end
+opt 调整并重算
+A -> B : 调整时间或策略
+B -> C : PUT /planning-input
+C --> B : 保存成功
+B -> C : POST /plans/calculate 新快照
+end
+@enduml

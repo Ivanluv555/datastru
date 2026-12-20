@@ -1,0 +1,65 @@
+@startuml
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam classAttributeIconSize 0
+skinparam ArrowColor #28589E
+skinparam ArrowFontColor #183154
+skinparam BackgroundColor white
+skinparam DefaultFontColor #182E4A
+skinparam sequenceMessageAlign center
+skinparam ParticipantPadding 10
+skinparam TitleFontSize 19
+skinparam TitleFontColor #104EB0
+skinparam Padding 6
+skinparam stereotypeFontSize 12
+skinparam classBackgroundColor #F0F6FF
+skinparam classBorderColor #567CAF
+skinparam activityBackgroundColor #EBF5FF
+skinparam activityBorderColor #4675AD
+skinparam objectBackgroundColor #EFF7FF
+skinparam objectBorderColor #3864A1
+skinparam usecaseBackgroundColor #F3F7FF
+skinparam usecaseBorderColor #567CAF
+skinparam participantBackgroundColor #EDF5FF
+skinparam participantBorderColor #4675AD
+title 应用入口、异常映射与表结构升级
+class BackendApplication {
+  + {static} main(String[]): void
+}
+class ExamSchemaMigration {
+  - db: JdbcTemplate
+  ~ ExamSchemaMigration(JdbcTemplate)
+  + afterPropertiesSet(): void
+}
+class ApiException {
+  + status: HttpStatus
+  + code: String
+  + pointer: String
+  - ApiException(HttpStatus, String, String, String)
+  + {static} invalid(String, String): ApiException
+  + {static} badRequest(String, String, String): ApiException
+  + {static} conflict(String, String, String): ApiException
+  + {static} notFound(): ApiException
+}
+class ApiErrors {
+  - {static} log: Logger
+  - problem(HttpStatus, String, String, List<Issue>): ProblemDetail
+  ~ business(ApiException): ProblemDetail
+  ~ fields(MethodArgumentNotValidException): ProblemDetail
+  ~ malformed(): ProblemDetail
+  ~ unexpected(Exception): ProblemDetail
+}
+class Issue {
+  + pointer: String
+  + message: String
+}
+
+BackendApplication ..> ExamSchemaMigration : 组件扫描
+InitializingBean <|.. ExamSchemaMigration
+RuntimeException <|-- ApiException
+ApiErrors ..> ApiException
+ApiErrors ..> Issue
+BackendApplication ..> ApiErrors : 组件扫描
+@enduml

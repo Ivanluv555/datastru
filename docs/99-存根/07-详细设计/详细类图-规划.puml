@@ -1,0 +1,125 @@
+@startuml
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam classAttributeIconSize 0
+skinparam ArrowColor #28589E
+skinparam ArrowFontColor #183154
+skinparam BackgroundColor white
+skinparam DefaultFontColor #182E4A
+skinparam sequenceMessageAlign center
+skinparam ParticipantPadding 10
+skinparam TitleFontSize 19
+skinparam TitleFontColor #104EB0
+skinparam Padding 6
+skinparam stereotypeFontSize 12
+skinparam classBackgroundColor #F0F6FF
+skinparam classBorderColor #567CAF
+skinparam activityBackgroundColor #EBF5FF
+skinparam activityBorderColor #4675AD
+skinparam objectBackgroundColor #EFF7FF
+skinparam objectBorderColor #3864A1
+skinparam usecaseBackgroundColor #F3F7FF
+skinparam usecaseBorderColor #567CAF
+skinparam participantBackgroundColor #EDF5FF
+skinparam participantBorderColor #4675AD
+title 规划   /   草稿写入与独立计算
+class PlanningController {
+  - drafts: DraftService
+  - calculations: CalculationService
+  ~ PlanningController(DraftService, CalculationService)
+  + getPlanningInput(): Draft
+  + replacePlanningInput(Draft): Draft
+  + calculatePlan(Snapshot): Result
+}
+class DraftService {
+  - repository: DraftRepository
+  ~ DraftService(DraftRepository)
+  + read(): Draft
+  + replace(Draft): Draft
+}
+class DraftRepository {
+  - db: JdbcTemplate
+  ~ DraftRepository(JdbcTemplate)
+  ~ read(): Draft
+  ~ save(Draft): void
+}
+class CalculationService {
+  - planner: ReviewPlanner
+  + calculate(Snapshot): Result
+}
+class Draft {
+  + Long budgetMinutes
+  + Goal goal
+  + List<DraftExam> exams
+}
+class DraftExam {
+  + Long examId
+  + Boolean selected
+  + Integer currentScore
+  + BigDecimal usualScore
+  + BigDecimal passScore
+}
+class Snapshot {
+  + Long budgetMinutes
+  + Goal goal
+  + List<ExamInput> exams
+}
+class ExamInput {
+  + Long examId
+  + Integer currentScore
+  + BigDecimal usualScore
+  + BigDecimal passScore
+  + BigDecimal credits
+  + BigDecimal finalWeightPercent
+  + List<TopicInput> topics
+}
+class TopicInput {
+  + Long topicId
+  + Long minutes
+  + Integer gain
+}
+class Score {
+  + long examId
+  + int currentScore
+  + BigDecimal passScore
+  + int estimatedScore
+  + BigDecimal currentGrade
+  + BigDecimal estimatedGrade
+  + BigDecimal earnedCredits
+}
+class Result {
+  + Goal goal
+  + long budgetMinutes
+  + long totalMinutes
+  + long usedMinutes
+  + long remainingMinutes
+  + int totalGain
+  + int passedCount
+  + int examCount
+  + BigDecimal weightedGain
+  + BigDecimal averageGain
+  + BigDecimal totalCredits
+  + BigDecimal currentCredits
+  + BigDecimal earnedCredits
+  + BigDecimal addedCredits
+  + List<Long> recommendedTopicIds
+  + List<Long> deferredTopicIds
+  + List<Allocation> allocations
+  + List<Score> scores
+}
+
+PlanningController --> DraftService
+PlanningController --> CalculationService
+DraftService --> DraftRepository
+DraftRepository ..> Draft
+Draft *-- "0..*" DraftExam
+CalculationService --> ReviewPlanner
+CalculationService ..> Result
+CalculationService ..> Snapshot
+Snapshot *-- "1..*" ExamInput
+ExamInput *-- "0..*" TopicInput
+Result *-- "1..*" Score
+Result o-- "0..*" Allocation
+@enduml

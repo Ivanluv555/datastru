@@ -1,0 +1,629 @@
+openapi: 3.1.0
+info:
+  title: 期末复习快速规划 API
+  version: 2.0.0
+  description: |
+    正式 MVP 接口契约。React 与 Spring Boot 同源，单用户、本机使用，无登录、云同步或历史方案。
+    除 204 外，业务数据使用 application/json，错误使用 application/problem+json。ID 为服务端生成的稳定正整数。
+    日期使用本地日历日，不做时区转换。耗时均为分钟，成绩均为百分制，及格线针对总评；比例用百分数而非小数。
+
+    初次进入或刷新：GET /exams 与 GET /planning-input，按 examId 关联，再按需读取各科知识点。
+    新考试默认未选、平时估分默认 75、卷面估分未填、及格线 60。考试和知识点各自保存；选择、平时估分、卷面估分、及格线、预算和策略单独保存。
+    客户端取消表单不发请求。影响计算的输入变化后，前端立即使旧结果失效，并丢弃对应旧输入的迟到响应。
+    生成方案时将所选科目的完整快照提交给 POST /plans/calculate，不读写 SQLite，不创建方案记录。
+    所有写操作原子完成；校验失败不改变原数据。名称去除首尾空白后按精确值比较，不允许空白名称。
+    B 编号对应需求追溯图，T 编号对应 MVP 需求第 5 节验收用例。
+servers:
+  - url: /api/v1
+    description: 本机 Spring Boot 应用（同源）
+security: []
+tags:
+  - name: 考试
+    description: B01–B04 · 独立维护考试，不要求估分或知识点。
+  - name: 知识点
+    description: B07 · 在指定考试内管理复习内容。
+  - name: 当前输入
+    description: B05、B06、B08、B15、B16 · 只保存当前一份规划输入。
+  - name: 方案计算
+    description: B09–B15 · 对一次输入快照执行 Java 双策略计算。
+paths:
+  /exams:
+    get:
+      tags: [考试]
+      operationId: listExams
+      summary: 按考试日期升序列出全部考试
+      description: 同日按 id 升序。空清单返回空数组。T01。
+      responses:
+        '200':
+          description: 考试清单
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Exam' }
+              example:
+                - { id: 1, name: 数据结构, examDate: '2027-01-11', credits: 4, finalWeightPercent: 60 }
+                - { id: 2, name: 计算机网络, examDate: '2027-01-13', credits: 3.5, finalWeightPercent: 70 }
+                - { id: 3, name: 数据库, examDate: '2027-01-15', credits: 3, finalWeightPercent: 50 }
+        default: { $ref: '#/components/responses/ServerError' }
+    post:
+      tags: [考试]
+      operationId: createExam
+      summary: 仅凭四项信息新增考试
+      description: 同步建立默认规划输入行，无需提交任何复习数据。T01、T02。
+      requestBody: { $ref: '#/components/requestBodies/ExamBody' }
+      responses:
+        '201':
+          description: 已保存考试
+          headers:
+            Location: { $ref: '#/components/headers/Location' }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Exam' }
+              example: { id: 2, name: 计算机网络, examDate: '2027-01-13', credits: 3.5, finalWeightPercent: 70 }
+        '400': { $ref: '#/components/responses/BadInput' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        default: { $ref: '#/components/responses/ServerError' }
+  /exams/{examId}:
+    parameters:
+      - $ref: '#/components/parameters/ExamId'
+    get:
+      tags: [考试]
+      operationId: getExam
+      summary: 获取一门考试的编辑信息
+      responses:
+        '200': { $ref: '#/components/responses/ExamDetails' }
+        '400': { $ref: '#/components/responses/BadInput' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        default: { $ref: '#/components/responses/ServerError' }
+    put:
+      tags: [考试]
+      operationId: replaceExam
+      summary: 完整修改四项考试信息
+      description: 保持 ID、选择、平时估分、卷面估分、及格线及知识点不变。改期后重新按日期排序。T03。
+      requestBody: { $ref: '#/components/requestBodies/ExamBody' }
+      responses:
+        '200': { $ref: '#/components/responses/ExamDetails' }
+        '400': { $ref: '#/components/responses/BadInput' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        default: { $ref: '#/components/responses/ServerError' }
+    delete:
+      tags: [考试]
+      operationId: deleteExam
+      summary: 删除考试及关联数据
+      description: |
+        前端先用知识点清单长度及科目名提示用户，确认后再请求。在同一事务内删除考试、所属知识点和该科规划输入，
+        保留其他科目及全局预算和目标。删除已选考试后前端作废原结果。取消勾选请用 PUT /planning-input。T03。
+      responses:
+        '204': { description: 删除成功，无响应体 }
+        '400': { $ref: '#/components/responses/BadInput' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        default: { $ref: '#/components/responses/ServerError' }
+  /exams/{examId}/topics:
+    parameters:
+      - $ref: '#/components/parameters/ExamId'
+    get:
+      tags: [知识点]
+      operationId: listTopics
+      summary: 查看本科全部知识点
+      description: 按 id 升序排列。考试存在但无知识点时返回空数组，未勾选的考试仍可访问。T04。
+      responses:
+        '200':
+          description: 本科知识点清单
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Topic' }
+              example:
+                - { id: 101, name: 图论, minutes: 180, gain: 18 }
+        '400': { $ref: '#/components/responses/BadInput' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        default: { $ref: '#/components/responses/ServerError' }
+    post:
+      tags: [知识点]
+      operationId: createTopic
+      summary: 新增本科知识点
+      description: 名称仅在该考试内去重，不同考试允许同名。T04。
+      requestBody: { $ref: '#/components/requestBodies/TopicBody' }
+      responses:
+        '201':
+          description: 已保存知识点
+          headers:
+            Location: { $ref: '#/components/headers/Location' }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Topic' }
+              example: { id: 101, name: 图论, minutes: 180, gain: 18 }
+        '400': { $ref: '#/components/responses/BadInput' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        default: { $ref: '#/components/responses/ServerError' }
+  /exams/{examId}/topics/{topicId}:
+    parameters:
+      - $ref: '#/components/parameters/ExamId'
+      - $ref: '#/components/parameters/TopicId'
+    get:
+      tags: [知识点]
+      operationId: getTopic
+      summary: 获取指定考试下的单个知识点
+      responses:
+        '200': { $ref: '#/components/responses/TopicDetails' }
+        '400': { $ref: '#/components/responses/BadInput' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        default: { $ref: '#/components/responses/ServerError' }
+    put:
+      tags: [知识点]
+      operationId: replaceTopic
+      summary: 完整修改知识点名称、耗时与增益
+      description: 不转移所属考试。若影响已选内容，前端更新总耗时并作废旧方案。T04。
+      requestBody: { $ref: '#/components/requestBodies/TopicBody' }
+      responses:
+        '200': { $ref: '#/components/responses/TopicDetails' }
+        '400': { $ref: '#/components/responses/BadInput' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        default: { $ref: '#/components/responses/ServerError' }
+    delete:
+      tags: [知识点]
+      operationId: deleteTopic
+      summary: 删除本科知识点，保留考试和估分
+      responses:
+        '204': { description: 删除成功，无响应体 }
+        '400': { $ref: '#/components/responses/BadInput' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        default: { $ref: '#/components/responses/ServerError' }
+  /planning-input:
+    get:
+      tags: [当前输入]
+      operationId: getPlanningInput
+      summary: 恢复本机当前规划输入
+      description: 所有考试各一行（含未勾选），按 examId 升序。尚无考试时 exams 为 []，首次预算和目标可为 null。
+      responses:
+        '200': { $ref: '#/components/responses/CurrentInput' }
+        default: { $ref: '#/components/responses/ServerError' }
+    put:
+      tags: [当前输入]
+      operationId: replacePlanningInput
+      summary: 保存整份规划草稿，允许尚未填完
+      description: |
+        提交当前所有考试，每个 examId 恰好出现一次；重复 ID 返回 400，集合与当前考试清单不符返回 409，需刷新后重试。
+        取消勾选时只把 selected 改为 false，原样带回该科平时估分、卷面估分、及格线。null 表示尚未填写，不等于 0。
+        空选、缺平时估分、卷面估分也能保存。不会改动考试四项信息和知识点，不自动计算。T04、T05、T07。
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/PlanningInput' }
+            examples:
+              selected: { $ref: '#/components/examples/SavedInput' }
+              partial:
+                summary: 尚未开始选科的单科草稿
+                value:
+                  budgetMinutes: null
+                  goal: null
+                  exams: [{ examId: 1, selected: false, usualScore: 75, currentScore: null, passScore: 60 }]
+      responses:
+        '200': { $ref: '#/components/responses/CurrentInput' }
+        '400': { $ref: '#/components/responses/BadInput' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        default: { $ref: '#/components/responses/ServerError' }
+  /plans/calculate:
+    post:
+      tags: [方案计算]
+      operationId: calculatePlan
+      summary: 根据选中科目的完整快照生成或重新计算方案
+      description: |
+        不查询数据库，ID 仅作输入输出关联。只传勾选的科目，examId 不重复，topicId 在快照内全局唯一。
+        日期仅排序。未选科、缺平时估分或卷面估分、所有科目均无知识点时返回 400。
+        某一科无知识点仍可参与统计。每项分配 0 到完整耗时之间的整数分钟，总耗时不得超过预算，不要求用满。
+        每项增益 = floor(标注增益 × 分配分钟 / 完整耗时)。正投入项列入推荐和 allocations，其余暂缓。
+        卷面最高 100。总评 = 平时估分 × (1 − 期末比例) + 卷面 × 期末比例。未舍入总评达线获得全部学分。
+        A 优先最大化加权收益（各科总评增量乘学分后求和），再比获得学分；B 顺序相反。再并列时先省时，仍同分则按
+        examId、topicId 升序固定遍历并保留首个等价最优组合。清单不表示学习顺序。
+        预算为零、无法选中任何项或无法全部及格都是正常结果，返回 200。T05–T09。
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CalculationInput' }
+            examples:
+              strategyA:
+                summary: T06 · 加权成绩最大化，180 分钟
+                value:
+                  budgetMinutes: 180
+                  goal: A
+                  exams:
+                    - examId: 1
+                      usualScore: 70
+                      credits: 4
+                      finalWeightPercent: 60
+                      currentScore: 42
+                      passScore: 60
+                      topics: [{ topicId: 101, minutes: 180, gain: 18 }]
+                    - examId: 2
+                      usualScore: 65
+                      credits: 3.5
+                      finalWeightPercent: 70
+                      currentScore: 55
+                      passScore: 60
+                      topics: [{ topicId: 102, minutes: 60, gain: 5 }]
+                    - examId: 3
+                      usualScore: 80
+                      credits: 3
+                      finalWeightPercent: 50
+                      currentScore: 75
+                      passScore: 60
+                      topics: [{ topicId: 103, minutes: 240, gain: 30 }]
+              strategyB:
+                summary: T06 · 获得学分最大化，180 分钟
+                value:
+                  budgetMinutes: 180
+                  goal: B
+                  exams:
+                    - { examId: 1, usualScore: 70, credits: 4, finalWeightPercent: 60, currentScore: 42, passScore: 60, topics: [{ topicId: 101, minutes: 180, gain: 18 }] }
+                    - { examId: 2, usualScore: 65, credits: 3.5, finalWeightPercent: 70, currentScore: 55, passScore: 60, topics: [{ topicId: 102, minutes: 60, gain: 5 }] }
+                    - { examId: 3, usualScore: 80, credits: 3, finalWeightPercent: 50, currentScore: 75, passScore: 60, topics: [{ topicId: 103, minutes: 240, gain: 30 }] }
+      responses:
+        '200':
+          description: 当次计算结果。按 ID 从提交时的清单取回科目名、知识点名、标注增益与耗时。
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PlanResult' }
+              examples:
+                strategyA:
+                  summary: 图论 180 分钟，加权收益 43.2
+                  value:
+                    goal: "A"
+                    budgetMinutes: 180
+                    totalMinutes: 480
+                    usedMinutes: 180
+                    remainingMinutes: 0
+                    totalGain: 18
+                    passedCount: 2
+                    examCount: 3
+                    weightedGain: 43.2
+                    averageGain: 4.1143
+                    totalCredits: 10.5
+                    currentCredits: 3
+                    earnedCredits: 7
+                    addedCredits: 4
+                    recommendedTopicIds: [101]
+                    deferredTopicIds: [102, 103]
+                    allocations: [{"topicId": 101, "minutes": 180, "gain": 18}]
+                    scores: [{"examId": 1, "currentScore": 42, "passScore": 60, "estimatedScore": 60, "currentGrade": 53.2, "estimatedGrade": 64.0, "earnedCredits": 4}, {"examId": 2, "currentScore": 55, "passScore": 60, "estimatedScore": 55, "currentGrade": 58.0, "estimatedGrade": 58.0, "earnedCredits": 0}, {"examId": 3, "currentScore": 75, "passScore": 60, "estimatedScore": 75, "currentGrade": 77.5, "estimatedGrade": 77.5, "earnedCredits": 3}]
+                strategyB:
+                  summary: 图论 120 分钟、子网划分 60 分钟，获得 10.5 学分
+                  value:
+                    goal: "B"
+                    budgetMinutes: 180
+                    totalMinutes: 480
+                    usedMinutes: 180
+                    remainingMinutes: 0
+                    totalGain: 17
+                    passedCount: 3
+                    examCount: 3
+                    weightedGain: 41.05
+                    averageGain: 3.9095
+                    totalCredits: 10.5
+                    currentCredits: 3
+                    earnedCredits: 10.5
+                    addedCredits: 7.5
+                    recommendedTopicIds: [101, 102]
+                    deferredTopicIds: [103]
+                    allocations: [{"topicId": 101, "minutes": 120, "gain": 12}, {"topicId": 102, "minutes": 60, "gain": 5}]
+                    scores: [{"examId": 1, "currentScore": 42, "passScore": 60, "estimatedScore": 54, "currentGrade": 53.2, "estimatedGrade": 60.4, "earnedCredits": 4}, {"examId": 2, "currentScore": 55, "passScore": 60, "estimatedScore": 60, "currentGrade": 58.0, "estimatedGrade": 61.5, "earnedCredits": 3.5}, {"examId": 3, "currentScore": 75, "passScore": 60, "estimatedScore": 75, "currentGrade": 77.5, "estimatedGrade": 77.5, "earnedCredits": 3}]
+        '400': { $ref: '#/components/responses/BadInput' }
+        default: { $ref: '#/components/responses/ServerError' }
+components:
+  parameters:
+    ExamId:
+      name: examId
+      in: path
+      required: true
+      description: 考试 ID
+      schema: { $ref: '#/components/schemas/Id' }
+      example: 1
+    TopicId:
+      name: topicId
+      in: path
+      required: true
+      description: 知识点 ID，必须属于路径指定的考试。
+      schema: { $ref: '#/components/schemas/Id' }
+      example: 101
+  headers:
+    Location:
+      description: 新建资源的相对地址
+      required: true
+      schema: { type: string, format: uri-reference }
+  requestBodies:
+    ExamBody:
+      required: true
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ExamInput' }
+          example: { name: 计算机网络, examDate: '2027-01-13', credits: 3.5, finalWeightPercent: 70 }
+    TopicBody:
+      required: true
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/TopicInput' }
+          example: { name: 图论, minutes: 180, gain: 18 }
+  responses:
+    ExamDetails:
+      description: 单门考试
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Exam' }
+          example: { id: 1, name: 数据结构, examDate: '2027-01-11', credits: 4, finalWeightPercent: 60 }
+    TopicDetails:
+      description: 单个知识点
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Topic' }
+          example: { id: 101, name: 图论, minutes: 180, gain: 18 }
+    CurrentInput:
+      description: 当前输入，不含考试详情、知识点或历史方案。
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/PlanningInput' }
+          examples:
+            selected: { $ref: '#/components/examples/SavedInput' }
+    BadInput:
+      description: 请求格式、字段或组合校验失败。无科目用 NO_EXAMS_SELECTED，无知识点用 NO_TOPICS；其他输入错误用 INVALID_INPUT。
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+          example:
+            title: 输入校验失败
+            status: 400
+            code: INVALID_INPUT
+            detail: 请修正标出的字段。
+            errors: [{ pointer: /exams/0/currentScore, message: 请填写 0 到 100 的整数估分。 }]
+    NotFound:
+      description: 考试、知识点不存在，或知识点不属于指定考试。
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+          example: { title: 记录不存在, status: 404, code: NOT_FOUND, detail: 找不到指定记录，请刷新清单。 }
+    Conflict:
+      description: 同名考试、同科知识点重名或草稿考试集合过期。分别使用 DUPLICATE_EXAM、DUPLICATE_TOPIC、EXAM_SET_CHANGED。
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+          example: { title: 名称重复, status: 409, code: DUPLICATE_EXAM, detail: 已有同名科目。, errors: [{ pointer: /name, message: 请更换科目名。 }] }
+    ServerError:
+      description: 未预期的服务或本地存储错误，不返回内部堆栈。
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+          example: { title: 服务错误, status: 500, code: INTERNAL_ERROR, detail: 操作未完成，请稍后重试。 }
+  examples:
+    SavedInput:
+      summary: 已选三科、预算 240 分钟、获得学分最大化
+      value:
+        budgetMinutes: 240
+        goal: B
+        exams:
+          - { examId: 1, selected: true, usualScore: 70, currentScore: 42, passScore: 60 }
+          - { examId: 2, selected: true, usualScore: 65, currentScore: 55, passScore: 60 }
+          - { examId: 3, selected: true, usualScore: 80, currentScore: 75, passScore: 60 }
+  schemas:
+    Id:
+      type: integer
+      minimum: 1
+      maximum: 9007199254740991
+      description: 稳定 ID，限定为 JavaScript 可精确表示的正整数。知识点 ID 跨科唯一。
+    Name:
+      type: string
+      minLength: 1
+      pattern: '\S'
+    ExamFields:
+      type: object
+      required: [name, examDate, credits, finalWeightPercent]
+      properties:
+        name: { $ref: '#/components/schemas/Name' }
+        examDate: { type: string, format: date, description: 考试日期 YYYY-MM-DD }
+        credits: { type: number, exclusiveMinimum: 0, description: 学分，可为小数 }
+        finalWeightPercent: { type: number, minimum: 0, maximum: 100, description: 期末考试占总评比例，60 表示 60% }
+    ExamInput:
+      allOf:
+        - $ref: '#/components/schemas/ExamFields'
+      unevaluatedProperties: false
+    Exam:
+      allOf:
+        - $ref: '#/components/schemas/ExamFields'
+        - type: object
+          required: [id]
+          properties:
+            id: { $ref: '#/components/schemas/Id' }
+      unevaluatedProperties: false
+    Minutes:
+      type: integer
+      minimum: 0
+      description: 非负整数分钟
+    Gain:
+      type: integer
+      minimum: 1
+      maximum: 100
+      description: 单个知识点标注的预计增益，非封顶后的实际增量。
+    TopicFields:
+      type: object
+      required: [name, minutes, gain]
+      properties:
+        name: { $ref: '#/components/schemas/Name' }
+        minutes: { type: integer, minimum: 1 }
+        gain: { $ref: '#/components/schemas/Gain' }
+    TopicInput:
+      allOf:
+        - $ref: '#/components/schemas/TopicFields'
+      unevaluatedProperties: false
+    Topic:
+      allOf:
+        - $ref: '#/components/schemas/TopicFields'
+        - type: object
+          required: [id]
+          properties:
+            id: { $ref: '#/components/schemas/Id' }
+      unevaluatedProperties: false
+    Score:
+      type: integer
+      minimum: 0
+      maximum: 100
+    PassScore:
+      type: number
+      minimum: 1
+      maximum: 100
+      default: 60
+    Goal:
+      type: string
+      enum: [A, B]
+      description: A 加权成绩最大化；B 获得学分最大化。
+    PlanningInput:
+      type: object
+      additionalProperties: false
+      required: [budgetMinutes, goal, exams]
+      properties:
+        budgetMinutes:
+          anyOf:
+            - $ref: '#/components/schemas/Minutes'
+            - type: 'null'
+        goal:
+          anyOf:
+            - $ref: '#/components/schemas/Goal'
+            - type: 'null'
+        exams:
+          type: array
+          uniqueItems: true
+          items: { $ref: '#/components/schemas/ExamDraft' }
+    ExamDraft:
+      type: object
+      additionalProperties: false
+      required: [examId, selected, usualScore, currentScore, passScore]
+      properties:
+        examId: { $ref: '#/components/schemas/Id' }
+        selected: { type: boolean, description: 是否参与本次规划 }
+        usualScore: { type: [number, 'null'], minimum: 0, maximum: 100, default: 75, description: 平时估分，草稿空值读取时使用 75，保留显式 0 }
+        currentScore:
+          anyOf:
+            - $ref: '#/components/schemas/Score'
+            - type: 'null'
+        passScore: { $ref: '#/components/schemas/PassScore' }
+    CalculationInput:
+      type: object
+      additionalProperties: false
+      required: [budgetMinutes, goal, exams]
+      properties:
+        budgetMinutes: { $ref: '#/components/schemas/Minutes' }
+        goal: { $ref: '#/components/schemas/Goal' }
+        exams:
+          type: array
+          description: 仅包含手动勾选的科目。允许单科无知识点，但合计至少一项。
+          minItems: 1
+          uniqueItems: true
+          items: { $ref: '#/components/schemas/ExamSnapshot' }
+          contains:
+            type: object
+            required: [topics]
+            properties:
+              topics: { type: array, minItems: 1 }
+    ExamSnapshot:
+      type: object
+      additionalProperties: false
+      required: [examId, usualScore, credits, finalWeightPercent, currentScore, passScore, topics]
+      properties:
+        examId: { $ref: '#/components/schemas/Id' }
+        usualScore: { type: number, minimum: 0, maximum: 100 }
+        credits: { type: number, exclusiveMinimum: 0 }
+        finalWeightPercent: { type: number, minimum: 0, maximum: 100 }
+        currentScore: { $ref: '#/components/schemas/Score' }
+        passScore: { $ref: '#/components/schemas/PassScore' }
+        topics:
+          type: array
+          uniqueItems: true
+          items: { $ref: '#/components/schemas/TopicSnapshot' }
+    TopicSnapshot:
+      type: object
+      additionalProperties: false
+      required: [topicId, minutes, gain]
+      properties:
+        topicId: { $ref: '#/components/schemas/Id' }
+        minutes: { type: integer, minimum: 1 }
+        gain: { $ref: '#/components/schemas/Gain' }
+    PlanResult:
+      type: object
+      additionalProperties: false
+      required: [goal, budgetMinutes, totalMinutes, usedMinutes, remainingMinutes, totalGain, passedCount, examCount, recommendedTopicIds, deferredTopicIds, allocations, scores, weightedGain, averageGain, totalCredits, currentCredits, earnedCredits, addedCredits]
+      properties:
+        goal: { $ref: '#/components/schemas/Goal' }
+        budgetMinutes: { $ref: '#/components/schemas/Minutes' }
+        totalMinutes:
+          $ref: '#/components/schemas/Minutes'
+          description: 所有参与规划的候选项完整耗时之和。
+        usedMinutes: { $ref: '#/components/schemas/Minutes' }
+        remainingMinutes:
+          $ref: '#/components/schemas/Minutes'
+          description: 预算减去推荐项总耗时。
+        weightedGain: { type: number, minimum: 0, description: 各科总评提升乘学分之和 }
+        averageGain: { type: number, minimum: 0, description: 加权收益除以所选总学分，四舍五入到四位小数 }
+        totalCredits: { type: number, minimum: 0, description: 所选总学分 }
+        currentCredits: { type: number, minimum: 0, description: 复习前达线学分 }
+        earnedCredits: { type: number, minimum: 0, description: 预计获得学分，含原已达线部分 }
+        addedCredits: { type: number, minimum: 0, description: 新增学分 }
+        totalGain: { type: integer, minimum: 0, description: 各科封顶后卷面增益之和 }
+        passedCount: { type: integer, minimum: 0, description: 预计总评达到各自及格线的科目数 }
+        examCount: { type: integer, minimum: 1, description: 参与计算的科目总数，包括无知识点科目 }
+        recommendedTopicIds: { $ref: '#/components/schemas/TopicIds' }
+        deferredTopicIds: { $ref: '#/components/schemas/TopicIds' }
+        allocations:
+          type: array
+          description: 与 recommendedTopicIds 顺序一一对应，分配分钟合计为 usedMinutes。
+          items:
+            type: object
+            additionalProperties: false
+            required: [topicId, minutes, gain]
+            properties:
+              topicId: { $ref: '#/components/schemas/Id' }
+              minutes: { type: integer, minimum: 1, description: 实际分配分钟，不超过该项完整耗时 }
+              gain: { type: integer, minimum: 1, maximum: 100, description: 按时间比例向下取整的单项增益，科目封顶前 }
+        scores:
+          type: array
+          minItems: 1
+          description: 每门参与科目恰好一条，按 examId 升序。
+          items: { $ref: '#/components/schemas/ScoreResult' }
+    TopicIds:
+      type: array
+      uniqueItems: true
+      description: 按 ID 升序。推荐与暂缓互斥，并集等于输入中全部知识点 ID。
+      items: { $ref: '#/components/schemas/Id' }
+    ScoreResult:
+      type: object
+      additionalProperties: false
+      required: [examId, currentScore, passScore, estimatedScore, currentGrade, estimatedGrade, earnedCredits]
+      properties:
+        examId: { $ref: '#/components/schemas/Id' }
+        currentGrade: { type: number, minimum: 0, description: 当前总评 }
+        estimatedGrade: { type: number, minimum: 0, description: 预计总评 }
+        earnedCredits: { type: number, minimum: 0, description: 本科预计获得学分 }
+        currentScore: { $ref: '#/components/schemas/Score' }
+        passScore: { $ref: '#/components/schemas/PassScore' }
+        estimatedScore: { $ref: '#/components/schemas/Score' }
+    Problem:
+      type: object
+      required: [title, status, code, detail]
+      properties:
+        title: { type: string }
+        status: { type: integer, minimum: 400, maximum: 599 }
+        code:
+          type: string
+          enum: [INVALID_INPUT, NO_EXAMS_SELECTED, NO_TOPICS, DUPLICATE_EXAM, DUPLICATE_TOPIC, EXAM_SET_CHANGED, NOT_FOUND, INTERNAL_ERROR]
+        detail: { type: string, description: 适合直接展示给用户的说明 }
+        errors:
+          type: array
+          items:
+            type: object
+            required: [pointer, message]
+            properties:
+              pointer: { type: string, description: 请求体内的 JSON Pointer，路径参数错误使用空字符串。 }
+              message: { type: string }

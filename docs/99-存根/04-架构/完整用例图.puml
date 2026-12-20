@@ -1,0 +1,58 @@
+@startuml
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam classAttributeIconSize 0
+skinparam ArrowColor #28589E
+skinparam ArrowFontColor #183154
+skinparam BackgroundColor white
+skinparam DefaultFontColor #182E4A
+skinparam sequenceMessageAlign center
+skinparam ParticipantPadding 10
+skinparam TitleFontSize 19
+skinparam TitleFontColor #104EB0
+skinparam Padding 6
+skinparam stereotypeFontSize 12
+skinparam classBackgroundColor #F0F6FF
+skinparam classBorderColor #567CAF
+skinparam activityBackgroundColor #EBF5FF
+skinparam activityBorderColor #4675AD
+skinparam objectBackgroundColor #EFF7FF
+skinparam objectBorderColor #3864A1
+skinparam usecaseBackgroundColor #F3F7FF
+skinparam usecaseBorderColor #567CAF
+skinparam participantBackgroundColor #EDF5FF
+skinparam participantBorderColor #4675AD
+title 用例细化与公共行为
+left to right direction
+actor 学生 as user
+rectangle "期末复习快速规划" {
+usecase "UC01  新增考试" as U1
+user --> U1
+usecase "UC02  查询考试" as U2
+user --> U2
+usecase "UC03  修改考试" as U3
+user --> U3
+usecase "UC04  删除考试" as U4
+user --> U4
+usecase "UC05  选择复习科目" as U5
+user --> U5
+usecase "UC06  编辑复习输入" as U6
+user --> U6
+usecase "UC07  管理知识点" as U7
+user --> U7
+usecase "UC08  生成与调整复习方案" as U8
+user --> U8
+usecase "保存完整草稿" as save
+usecase "校验计算快照" as validate
+usecase "求解并汇总" as solve
+usecase "核对名称与日期" as check
+U1 ..> check : <<include>>
+U3 ..> check : <<include>>
+U5 ..> save : <<include>>
+U6 ..> save : <<include>>
+U8 ..> validate : <<include>>
+U8 ..> solve : <<include>>
+}
+@enduml

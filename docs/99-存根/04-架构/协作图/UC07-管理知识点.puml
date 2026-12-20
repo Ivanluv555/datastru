@@ -1,0 +1,41 @@
+@startuml
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam classAttributeIconSize 0
+skinparam ArrowColor #28589E
+skinparam ArrowFontColor #183154
+skinparam BackgroundColor white
+skinparam DefaultFontColor #182E4A
+skinparam sequenceMessageAlign center
+skinparam ParticipantPadding 10
+skinparam TitleFontSize 19
+skinparam TitleFontColor #104EB0
+skinparam Padding 6
+skinparam stereotypeFontSize 12
+skinparam classBackgroundColor #F0F6FF
+skinparam classBorderColor #567CAF
+skinparam activityBackgroundColor #EBF5FF
+skinparam activityBorderColor #4675AD
+skinparam objectBackgroundColor #EFF7FF
+skinparam objectBorderColor #3864A1
+skinparam usecaseBackgroundColor #F3F7FF
+skinparam usecaseBorderColor #567CAF
+skinparam participantBackgroundColor #EDF5FF
+skinparam participantBorderColor #4675AD
+title UC07   管理知识点  /  协作图
+object "学生" as A
+object ":TopicTable / Editor" as B
+object ":CatalogController" as C
+object ":CatalogService" as D
+object ":CatalogRepository" as E
+A -right-> B : 1  行内提交名称、耗时、卷面增益\n8  ← 更新表格和总耗时；删除须确认，\n成功后移除
+B -down-> C : 2  POST\n或 PUT\n/exams/{id}/topics[/编号]\n7  ← 201 或 200，\n返回 Topic
+C -left-> D : 3  createTopic\n或 replaceTopic\n→ saveTopic\n6  ← 组装响应
+D -down-> E : 4  核对归属和同科名称，\n写入并回读\n5  ← 返回读取或写入结果
+legend bottom
+实线方向为请求，← 表示沿连接返回。
+异常：同科有同名知识点。409，保留编辑行供修改。
+endlegend
+@enduml

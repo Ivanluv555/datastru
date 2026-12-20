@@ -1,0 +1,44 @@
+@startuml
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam classAttributeIconSize 0
+skinparam ArrowColor #28589E
+skinparam ArrowFontColor #183154
+skinparam BackgroundColor white
+skinparam DefaultFontColor #182E4A
+skinparam sequenceMessageAlign center
+skinparam ParticipantPadding 10
+skinparam TitleFontSize 19
+skinparam TitleFontColor #104EB0
+skinparam Padding 6
+skinparam stereotypeFontSize 12
+skinparam classBackgroundColor #F0F6FF
+skinparam classBorderColor #567CAF
+skinparam activityBackgroundColor #EBF5FF
+skinparam activityBorderColor #4675AD
+skinparam objectBackgroundColor #EFF7FF
+skinparam objectBorderColor #3864A1
+skinparam usecaseBackgroundColor #F3F7FF
+skinparam usecaseBorderColor #567CAF
+skinparam participantBackgroundColor #EDF5FF
+skinparam participantBorderColor #4675AD
+title UC04   删除考试  /  活动图
+start
+:已选定待删除考试;
+:核对名称和关联项数，确认删除;
+if (取消操作？) then (是)
+:保留原数据;
+stop
+else (否)
+endif
+if (用户确认且记录存在？) then (是)
+:按 ID 删除考试;
+:级联清理知识点并同步草稿;
+:重算选中范围与总耗时，\n旧结果失效;
+else (否)
+:记录不存在，提示刷新;
+endif
+stop
+@enduml

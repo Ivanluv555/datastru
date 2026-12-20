@@ -1,0 +1,87 @@
+@startuml
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam classAttributeIconSize 0
+skinparam ArrowColor #28589E
+skinparam ArrowFontColor #183154
+skinparam BackgroundColor white
+skinparam DefaultFontColor #182E4A
+skinparam sequenceMessageAlign center
+skinparam ParticipantPadding 10
+skinparam TitleFontSize 19
+skinparam TitleFontColor #104EB0
+skinparam Padding 6
+skinparam stereotypeFontSize 12
+skinparam classBackgroundColor #F0F6FF
+skinparam classBorderColor #567CAF
+skinparam activityBackgroundColor #EBF5FF
+skinparam activityBorderColor #4675AD
+skinparam objectBackgroundColor #EFF7FF
+skinparam objectBorderColor #3864A1
+skinparam usecaseBackgroundColor #F3F7FF
+skinparam usecaseBorderColor #567CAF
+skinparam participantBackgroundColor #EDF5FF
+skinparam participantBorderColor #4675AD
+title ReviewPlanner   /   计算对象与回溯链
+class ReviewPlanner {
+  - {static} durations(Topic, long): List<Allocation>
+  - {static} options(Exam, long): Choice[]
+  + solve(List<Exam>, long, Goal): Solution
+}
+class Topic {
+  + long id
+  + long minutes
+  + int gain
+}
+class Exam {
+  + long id
+  + int score
+  + BigDecimal pass
+  + BigDecimal usual
+  + BigDecimal credits
+  + BigDecimal weight
+  + List<Topic> topics
+  + grade(int): BigDecimal
+  + earned(int): BigDecimal
+  + weightedGain(int): BigDecimal
+}
+class Allocation {
+  + long topicId
+  + long minutes
+  + int gain
+}
+class Solution {
+  + long minutes
+  + List<Allocation> allocations
+  + topicIds(): List<Long>
+}
+class Choice {
+  + long minutes
+  + Allocation allocation
+  + Choice previous
+}
+class State {
+  + long minutes
+  + BigDecimal weighted
+  + BigDecimal earned
+  + State previous
+  + Choice choice
+}
+
+enum Goal {
+ A
+ B
+}
+ReviewPlanner ..> Goal
+ReviewPlanner ..> Exam
+Exam *-- "0..*" Topic
+ReviewPlanner ..> State
+ReviewPlanner ..> Solution
+State --> "0..1" State : previous
+State --> Choice
+Choice --> "0..1" Choice : previous
+Choice --> "0..1" Allocation
+Solution o-- "0..*" Allocation
+@enduml

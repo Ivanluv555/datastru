@@ -1,0 +1,41 @@
+@startuml
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam classAttributeIconSize 0
+skinparam ArrowColor #28589E
+skinparam ArrowFontColor #183154
+skinparam BackgroundColor white
+skinparam DefaultFontColor #182E4A
+skinparam sequenceMessageAlign center
+skinparam ParticipantPadding 10
+skinparam TitleFontSize 19
+skinparam TitleFontColor #104EB0
+skinparam Padding 6
+skinparam stereotypeFontSize 12
+skinparam classBackgroundColor #F0F6FF
+skinparam classBorderColor #567CAF
+skinparam activityBackgroundColor #EBF5FF
+skinparam activityBorderColor #4675AD
+skinparam objectBackgroundColor #EFF7FF
+skinparam objectBorderColor #3864A1
+skinparam usecaseBackgroundColor #F3F7FF
+skinparam usecaseBorderColor #567CAF
+skinparam participantBackgroundColor #EDF5FF
+skinparam participantBorderColor #4675AD
+title UC08   生成与调整复习方案  /  协作图
+object "学生" as A
+object ":Settings / App" as B
+object ":PlanningController" as C
+object ":CalculationService" as D
+object ":ReviewPlanner" as E
+A -right-> B : 1  核对预算与目标，等待草稿保存\n8  ← 展示取舍，\n调整后用新快照替换原结果
+B -down-> C : 2  POST /plans/calculate\n7  ← 200，返回分配、总评及学分
+C -left-> D : 3  calculatePlan → calculate\n6  ← 组装响应
+D -down-> E : 4  solve：科内选项、科间合并与回溯\n5  ← 返回候选路径
+legend bottom
+实线方向为请求，← 表示沿连接返回。
+异常：快照 ID 重复或没有知识点。400，定位错误并返回修改。
+endlegend
+@enduml

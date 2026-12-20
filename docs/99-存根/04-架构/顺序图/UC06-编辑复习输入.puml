@@ -1,0 +1,48 @@
+@startuml
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam classAttributeIconSize 0
+skinparam ArrowColor #28589E
+skinparam ArrowFontColor #183154
+skinparam BackgroundColor white
+skinparam DefaultFontColor #182E4A
+skinparam sequenceMessageAlign center
+skinparam ParticipantPadding 10
+skinparam TitleFontSize 19
+skinparam TitleFontColor #104EB0
+skinparam Padding 6
+skinparam stereotypeFontSize 12
+skinparam classBackgroundColor #F0F6FF
+skinparam classBorderColor #567CAF
+skinparam activityBackgroundColor #EBF5FF
+skinparam activityBorderColor #4675AD
+skinparam objectBackgroundColor #EFF7FF
+skinparam objectBorderColor #3864A1
+skinparam usecaseBackgroundColor #F3F7FF
+skinparam usecaseBorderColor #567CAF
+skinparam participantBackgroundColor #EDF5FF
+skinparam participantBorderColor #4675AD
+title UC06   编辑复习输入  /  顺序图
+actor 学生 as A
+participant "Prepare / Settings" as B
+participant "PlanningController" as C
+participant "DraftService" as D
+participant "DraftRepository" as E
+autonumber
+A -> B : 编辑估分、总评线、预算或目标
+B -> C : PUT /planning-input
+C -> D : replacePlanningInput\n→ replace
+alt 成绩和预算在范围内
+D -> E : 同一事务更新设置及各科草稿
+E --> D : 返回读取或写入结果
+D --> C : 组装响应
+C --> B : 200，返回最新输入
+B --> A : 取消旧计算，\n显示保存状态，允许继续编辑
+else 请求字段越界或类型错误
+D --> C : 校验或业务异常
+C --> B : 400，保留输入并提示修正
+B --> A : 提示修正或重试
+end
+@enduml

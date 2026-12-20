@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 172" fill="none">
+  <defs>
+    <path id="star" d="M0-12Q1-1 10 0 1 1 0 12-1 1-10 0-1-1 0-12Z"/>
+    <linearGradient id="light" x2="0" y2="1">
+      <stop stop-color="#ffe490"/><stop offset="1" stop-color="#ffe490" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="209" cy="155" rx="177" ry="7" fill="#dae8fc"/>
+  <path d="M52 149Q70 61 150 69C196 74 201 9 265 17Q339 26 342 149" fill="#e2eeff"/>
+  <path d="m188 54-98 87h143l-8-68" fill="url(#light)"/>
+  <use href="#star" x="133" y="39" fill="#ffb63c"/>
+  <use href="#star" transform="translate(342 60) scale(.85)" fill="#639cff"/>
+  <use href="#star" transform="translate(41 105) scale(.6)" fill="#81abef"/>
+  <g stroke="#19365d" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M22 154h352m7 0h9" />
+    <!-- Hinged reading lamp -->
+    <path d="m273 146 31-65-71-52 5-7 78 56-33 69Z" fill="#78aaff"/>
+    <circle cx="310" cy="80" r="8" fill="#ffbe53"/>
+    <path d="M250 153v-5q0-7 8-7h43q8 0 8 7v5Z" fill="#326fe0"/>
+    <path d="m220 33 8-14q4-7 12-3t4 12l-9 16" fill="#ffb744"/>
+    <g transform="rotate(27 214 55)">
+      <circle cx="214" cy="61" r="12" fill="#ffcd58"/>
+      <path d="M183 61q5-34 31-34t31 34Z" fill="#397df4"/>
+      <path d="M222 29q16 9 13 31h10q-4-26-23-31" fill="#1856bf" stroke="none"/>
+      <path d="M195 50q3-9 11-13" stroke="#cbdfff" stroke-width="4"/>
+      <rect x="179" y="57" width="70" height="7" rx="3.5" fill="#94bcff"/>
+    </g>
+    <path d="m177 60-8 4m19 8-5 9m19-3-1 8" stroke="#eea123"/>
+    <!-- Textbooks -->
+    <path d="M218 153H90q-12 0-12-12t12-12h128q-5 12 0 24Z" fill="#fffdf5"/>
+    <path d="M222 153H90q-12 0-12-12t12-12h132" stroke="#19365d" stroke-width="8"/>
+    <path d="M222 153H90q-12 0-12-12t12-12h132" stroke="#73aaff" stroke-width="4"/>
+    <path d="M108 141h48m9 0h41" stroke="#c4d4e5" stroke-width="1.7"/>
+    <path d="M102 127h125q10 0 10-10t-10-10H102q5 10 0 20Z" fill="#fffdf5"/>
+    <path d="M99 127h128q10 0 10-10t-10-10H99" stroke-width="7"/>
+    <path d="M99 127h128q10 0 10-10t-10-10H99" stroke="#ffb84a" stroke-width="3.5"/>
+    <path d="M115 117h99" stroke="#e8d8b3" stroke-width="1.7"/>
+    <path d="M173 116h15v24l-8-5-7 5Z" fill="#f88d78" stroke-width="2"/>
+    <g transform="rotate(-6 150 98)">
+      <rect x="96" y="82" width="115" height="17" rx="5" fill="#2768d7"/>
+      <path d="M107 83v15m5-15v15m85-15v15" stroke="#e8f2ff" stroke-width="2"/>
+      <path d="M131 90h45" stroke="#b4d3f9"/>
+    </g>
+    <!-- Mug and steam -->
+    <path d="M53 116q-25-5-20 11 3 9 20 9" stroke-width="9"/>
+    <path d="M53 116q-25-5-20 11 3 9 20 9" stroke="#ffc461" stroke-width="4"/>
+    <path d="M47 107h46l-3 33q-1 13-13 13H62q-11 0-12-13Z" fill="#ffbf54"/>
+    <path d="m55 115 2 20" stroke="#ffecad" stroke-width="4"/>
+    <path d="M63 96q-8-8 0-15t-1-16m14 31q-6-5 0-11t1-11" stroke="#87a8dd"/>
+    <use href="#star" transform="translate(73 129) scale(.78)" stroke="none" fill="white"/>
+    <!-- Plant -->
+    <path d="M342 127q-38-9-27-37 25 5 27 37Zm0-8q-17-41 6-45 16 14-6 45Zm0 5q6-34 32-29-1 26-32 29Z" fill="#76c9ad"/>
+    <path d="m326 103 16 21 18-18m-18 18 3-34" stroke-width="2"/>
+    <path d="M322 122h41l-6 31h-29Z" fill="#94bcff"/>
+    <path d="M324 129h37m-28 6 1 11" />
+  </g>
+</svg>

@@ -1,0 +1,60 @@
+# Local configuration and scratch files
+/.temp/
+/.impeccable/*.local.json
+.env
+.env.*
+!.env.example
+*.log
+
+# SQLite database and journal files
+review.db
+review.db-*
+
+# Node.js and Vite
+node_modules/
+/frontend/dist/
+/frontend/coverage/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Microsoft Office temporary files
+~$*
+*.tmp
+*.asd
+*.wbk
+
+# Maven and Java
+/backend/HELP.md
+/backend/.mvn/wrapper/maven-wrapper.jar
+target/
+build/
+!**/src/main/**/target/
+!**/src/test/**/target/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+# IDEs and operating systems
+.apt_generated/
+.classpath
+.factorypath
+.project
+.settings/
+.springBeans
+.sts4-cache/
+.idea/
+*.iws
+*.iml
+*.ipr
+/backend/nbproject/private/
+/backend/nbbuild/
+/backend/dist/
+/backend/nbdist/
+/backend/.nb-gradle/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini

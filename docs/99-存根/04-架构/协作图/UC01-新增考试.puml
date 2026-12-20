@@ -1,0 +1,41 @@
+@startuml
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam classAttributeIconSize 0
+skinparam ArrowColor #28589E
+skinparam ArrowFontColor #183154
+skinparam BackgroundColor white
+skinparam DefaultFontColor #182E4A
+skinparam sequenceMessageAlign center
+skinparam ParticipantPadding 10
+skinparam TitleFontSize 19
+skinparam TitleFontColor #104EB0
+skinparam Padding 6
+skinparam stereotypeFontSize 12
+skinparam classBackgroundColor #F0F6FF
+skinparam classBorderColor #567CAF
+skinparam activityBackgroundColor #EBF5FF
+skinparam activityBorderColor #4675AD
+skinparam objectBackgroundColor #EFF7FF
+skinparam objectBorderColor #3864A1
+skinparam usecaseBackgroundColor #F3F7FF
+skinparam usecaseBorderColor #567CAF
+skinparam participantBackgroundColor #EDF5FF
+skinparam participantBorderColor #4675AD
+title UC01   新增考试  /  协作图
+object "学生" as A
+object ":Editor" as B
+object ":CatalogController" as C
+object ":CatalogService" as D
+object ":CatalogRepository" as E
+A -right-> B : 1  输入科目、日期、学分与期末占比\n8  ← 按日期插入清单，\n草稿未选，平时估分 75
+B -down-> C : 2  POST /exams\n7  ← 201，\n返回 Exam 和 Location
+C -left-> D : 3  createExam → saveExam\n6  ← 组装响应
+D -down-> E : 4  查重、insert 并按 ID 回读\n5  ← 返回读取或写入结果
+legend bottom
+实线方向为请求，← 表示沿连接返回。
+异常：日期无效或名称重复。400 或 409，保留弹窗与其他字段。
+endlegend
+@enduml

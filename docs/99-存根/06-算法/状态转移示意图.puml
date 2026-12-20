@@ -1,0 +1,41 @@
+@startuml
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam classAttributeIconSize 0
+skinparam ArrowColor #28589E
+skinparam ArrowFontColor #183154
+skinparam BackgroundColor white
+skinparam DefaultFontColor #182E4A
+skinparam sequenceMessageAlign center
+skinparam ParticipantPadding 10
+skinparam TitleFontSize 19
+skinparam TitleFontColor #104EB0
+skinparam Padding 6
+skinparam stereotypeFontSize 12
+skinparam classBackgroundColor #F0F6FF
+skinparam classBorderColor #567CAF
+skinparam activityBackgroundColor #EBF5FF
+skinparam activityBorderColor #4675AD
+skinparam objectBackgroundColor #EFF7FF
+skinparam objectBorderColor #3864A1
+skinparam usecaseBackgroundColor #F3F7FF
+skinparam usecaseBorderColor #567CAF
+skinparam participantBackgroundColor #EDF5FF
+skinparam participantBorderColor #4675AD
+title 状态转移示意图
+left to right direction
+rectangle "起点\n0 分钟" as s
+rectangle "图论 180 分钟\n卷面 +18，得 4 学分" as a
+rectangle "图论 120 分钟\n卷面 +12，得 4 学分" as b
+rectangle "A 最优\n收益 43.2，学分 7" as x
+rectangle "B 最优\n收益 41.05，学分 10.5" as y
+s --> a : +43.2
+s --> b : +28.8
+a --> x : 子网 0 分钟
+b --> y : 子网 60 分钟\n+12.25，+3.5 学分
+legend bottom
+示例只画两条候选路径。数据库零投入，原总评 77.5，两条路径均计入其 3 学分。
+endlegend
+@enduml

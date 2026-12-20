@@ -1,0 +1,14 @@
+**
+!frontend/
+!frontend/package*.json
+!frontend/index.html
+!frontend/nginx.conf
+!frontend/vite.config.js
+!frontend/src/
+!frontend/src/**
+!frontend/test/
+!frontend/test/**
+!backend/
+!backend/pom.xml
+!backend/src/
+!backend/src/**

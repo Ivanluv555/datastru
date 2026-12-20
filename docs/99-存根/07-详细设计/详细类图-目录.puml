@@ -1,0 +1,105 @@
+@startuml
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam classAttributeIconSize 0
+skinparam ArrowColor #28589E
+skinparam ArrowFontColor #183154
+skinparam BackgroundColor white
+skinparam DefaultFontColor #182E4A
+skinparam sequenceMessageAlign center
+skinparam ParticipantPadding 10
+skinparam TitleFontSize 19
+skinparam TitleFontColor #104EB0
+skinparam Padding 6
+skinparam stereotypeFontSize 12
+skinparam classBackgroundColor #F0F6FF
+skinparam classBorderColor #567CAF
+skinparam activityBackgroundColor #EBF5FF
+skinparam activityBorderColor #4675AD
+skinparam objectBackgroundColor #EFF7FF
+skinparam objectBorderColor #3864A1
+skinparam usecaseBackgroundColor #F3F7FF
+skinparam usecaseBorderColor #567CAF
+skinparam participantBackgroundColor #EDF5FF
+skinparam participantBorderColor #4675AD
+title 考试与知识点   /   接口、事务与数据访问
+class CatalogController {
+  - service: CatalogService
+  - {static} MAX_ID: long
+  ~ CatalogController(CatalogService)
+  + listExams(): List<Exam>
+  + createExam(ExamInput): ResponseEntity<Exam>
+  + getExam(long): Exam
+  + replaceExam(long, ExamInput): Exam
+  + deleteExam(long): void
+  + listTopics(long): List<Topic>
+  + createTopic(long, TopicInput): ResponseEntity<Topic>
+  + getTopic(long, long): Topic
+  + replaceTopic(long, long, TopicInput): Topic
+  + deleteTopic(long, long): void
+}
+class CatalogService {
+  - repository: CatalogRepository
+  ~ CatalogService(CatalogRepository)
+  + exams(): List<Exam>
+  + exam(long): Exam
+  + saveExam(Long, ExamInput): Exam
+  + deleteExam(long): void
+  + topics(long): List<Topic>
+  + topic(long, long): Topic
+  + saveTopic(long, Long, TopicInput): Topic
+  + deleteTopic(long, long): void
+}
+class CatalogRepository {
+  - db: JdbcTemplate
+  - {static} EXAM: RowMapper<Exam>
+  - {static} TOPIC: RowMapper<Topic>
+  ~ CatalogRepository(JdbcTemplate)
+  ~ exams(): List<Exam>
+  ~ exam(long): Exam
+  ~ examNameTaken(String, long): boolean
+  ~ insert(ExamInput): long
+  ~ update(long, ExamInput): void
+  ~ deleteExam(long): void
+  ~ topics(long): List<Topic>
+  ~ topic(long, long): Topic
+  ~ topicNameTaken(long, String, long): boolean
+  ~ insert(long, TopicInput): long
+  ~ update(long, long, TopicInput): void
+  ~ deleteTopic(long, long): void
+}
+class ExamInput {
+  + String name
+  + String examDate
+  + BigDecimal credits
+  + BigDecimal finalWeightPercent
+}
+class Exam {
+  + long id
+  + String name
+  + LocalDate examDate
+  + BigDecimal credits
+  + BigDecimal finalWeightPercent
+}
+class TopicInput {
+  + String name
+  + Long minutes
+  + Integer gain
+}
+class Topic {
+  + long id
+  + String name
+  + long minutes
+  + int gain
+}
+
+CatalogController --> CatalogService
+CatalogService --> CatalogRepository
+CatalogController ..> ExamInput
+CatalogController ..> TopicInput
+CatalogRepository ..> Exam
+CatalogRepository ..> Topic
+Exam "1" -- "0..*" Topic : 数据归属
+@enduml

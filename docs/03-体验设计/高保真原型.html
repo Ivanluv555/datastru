@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>期末复习快速规划</title>
+<style>
+:root{--p:#124fd7;--ink:#121f39;--muted:#536680;--line:#dce4ef;--soft:#e8f0ff;--green:#08705b;--paper:#f6f8fc;--side:222px;color-scheme:light;accent-color:var(--p);scrollbar-color:#a3b6d1 var(--paper)}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.55 'Segoe UI Variable Text','Segoe UI','Microsoft YaHei UI',sans-serif;font-variant-numeric:tabular-nums}::selection{background:#c6dcff;color:var(--ink)}:focus-visible{outline:3px solid #467ced;outline-offset:3px}button,input{font:inherit;color:inherit}button,.row,.actions,.subject,.brand,.head,.bottom,.tabs,.saved{display:flex;align-items:center;gap:10px}button{background:none;border:1px solid transparent;border-radius:8px;font-weight:600;cursor:pointer;justify-content:center;min-height:42px;padding:8px 15px;transition:background .15s,border-color .15s;overflow-wrap:anywhere}button:hover{background:#edf2fb}button:disabled{cursor:not-allowed;opacity:.55}.primary:disabled{background:#51647d}button svg,svg{flex:none}.primary{background:var(--p);color:white;padding:11px 21px}.primary:hover{background:#0e3ca9}.outline{color:var(--p);border-color:#bdcfee;background:white}.outline:hover{background:var(--soft)}.actions{gap:2px}.actions button,form .between button{padding:8px;color:var(--muted);min-height:38px}.actions button:hover{color:var(--p)}.actions button:last-child:hover{color:#ad2e42;background:#fff0f2}.between,.head,.bottom{justify-content:space-between}.end{justify-content:flex-end}.break,strong,h2,h3,.subject,.line>div{overflow-wrap:anywhere;min-width:0}h1,h2,h3,p{margin:0}h1{font-size:32px;letter-spacing:-.035em;line-height:1.32}h2{font-size:19px}h3{font-size:16px}small,.sub,footer{font-size:13px;color:var(--muted)}.green{color:var(--green)}.warn{color:#99450b}.danger,.error{color:#ab293d}.accent,.bottom b{color:var(--p)}
+header{background:#fff;width:var(--side);position:fixed;inset:0 auto 0 0;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:32px 15px 24px;overflow:auto}.brand{font-size:18px;font-weight:750;gap:9px;letter-spacing:-.04em;justify-content:center}.brand svg{width:34px}nav{display:grid;gap:7px;margin-top:54px}nav button{justify-content:flex-start;font-weight:500;gap:15px;padding:13px 19px;color:var(--muted);font-size:15px}nav button svg{width:20px;height:20px}nav .on,.tabs .on{background:var(--soft);color:var(--p);font-weight:700}nav .on:after{content:'';background:var(--p);width:6px;height:6px;border-radius:50%;margin-left:auto}.saved{margin-top:auto;padding:24px 12px 0;gap:6px}.saved span{display:flex}.rail{margin:40px 9px 0;border-top:1px solid var(--line);padding:19px 4px;color:var(--muted);font-size:13px}.rail strong{font-size:14px;color:var(--ink);display:block;margin-bottom:10px}.rail p{line-height:1.9}.rail b{color:var(--p)}main{margin-left:var(--side);padding:clamp(34px,5vw,72px) clamp(24px,4.6vw,88px) 28px}.workspace{max-width:1160px;margin:auto}.hero{margin-bottom:28px}#intro p{color:var(--muted);margin-top:10px}.card,dialog{background:white;border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 14px #192d5405}.head{padding:20px 26px}.chip{font-size:14px;color:var(--muted);font-weight:500}.chip:before{content:'/';margin-right:10px;color:#9aabc1}.head .outline{background:var(--p);color:white;border-color:var(--p)}.head .outline:hover{background:#103dac}table{border-collapse:collapse;width:100%;text-align:left;font-size:14px}th{padding:13px 9px;background:#f5f8fd;font-weight:500;color:var(--muted);white-space:nowrap;font-size:13px}td{padding:21px 9px}th,td{border-block:1px solid #e6ebf3}td:first-child,th:first-child{width:54px;padding-left:26px}td:last-child,th:last-child{width:114px;padding-right:20px}th:last-child{padding-left:19px}tbody tr:hover{background:#f8faff}input[type=checkbox]{width:17px;height:17px;vertical-align:middle;cursor:pointer;margin:0}.subject{font-size:15px;font-weight:650}.icon{display:inline-grid;place-items:center;flex:none;border-radius:9px;width:36px;height:36px}.bottom{padding:21px 26px;flex-wrap:wrap}.bottom .row{gap:16px;flex-wrap:wrap}.bottom strong{font-size:16px}.bottom b{font-size:18px}.bottom strong b{margin:0 3px}.summary{margin-top:25px;padding:0 3px}.summary h3{font-size:15px}.composition{height:9px;display:flex;gap:3px;overflow:hidden;border-radius:3px;margin:14px 0}.legend{display:flex;flex-wrap:wrap;gap:8px 25px;font-size:13px;color:var(--muted)}.legend span{overflow-wrap:anywhere}.legend i{display:inline-block;width:9px;height:9px;margin-right:7px;border-radius:2px}footer{padding:36px 0 0;text-align:center}
+.pad{padding:27px}.stack,form{display:grid;gap:18px;align-content:start;grid-template-columns:minmax(0,1fr)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.tabs{flex-wrap:wrap;margin-bottom:18px}.tabs button{padding:6px 12px;font-size:14px}.tabs .icon{height:29px;width:29px}.tabs .on{border-color:#c3d6ff}.line{padding:15px 0;border-top:1px solid var(--line);gap:14px}.line .row{flex-shrink:0}.card .pad+.bottom,#settings+.bottom{border-top:1px solid var(--line)}label{display:block;font-size:14px;font-weight:600}input:not([type=checkbox]){display:block;background:white;min-width:0;width:100%;height:44px;padding:0 12px;border:1px solid #b9c7d9;border-radius:7px;margin-top:7px;font-weight:400;font-size:16px;caret-color:var(--p)}input:focus{border-color:var(--p)}.error:not(:empty){display:block;margin-top:5px;font-weight:400;font-size:13px}.empty{display:grid;justify-items:center;padding:50px 20px;gap:20px;color:var(--muted)}dialog{width:min(482px,94%);padding:26px 28px;color:inherit;box-shadow:0 18px 70px rgba(0,0,0,.18);max-height:93dvh;overflow:auto}dialog::backdrop{background:#10244765}body:has(dialog[open]){overflow:hidden}form h2{font-size:22px}form .end{margin-top:4px;padding-top:18px;border-top:1px solid var(--line)}form .grid{gap:15px}
+#settings{padding:34px;gap:48px}#settings>div+div{border-left:1px solid var(--line);padding-left:36px}.big input:not([type=checkbox]){font-size:30px;font-weight:600;height:65px;color:var(--p)}#delta{margin-top:7px}#choices{gap:12px}.choice{justify-content:start;gap:14px;text-align:left;border:1px solid #ccd7e7;padding:15px;min-height:90px}.choice i{font:600 19px 'Segoe UI',sans-serif;color:var(--muted);padding:0 5px}.choice small{display:block;font-weight:400;margin-top:3px}.choice.on{border-color:var(--p);background:#f0f5ff;color:var(--p)}.choice.on i{color:var(--p)}.choice svg{margin-left:auto}.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:20px}.stats>div{padding-left:20px;border-left:1px solid var(--line)}.stats>div:first-child{padding-left:0;border:0}.stats strong{display:block;font-size:24px;margin-top:6px}.track{height:13px;background:#edf2fa;position:relative;margin:10px 0;border-radius:2px}.track>*{position:absolute;height:100%;top:0}.track i{background:#87affc}.stripe,.track b{background:#124fd7}.track em{width:2px;background:var(--ink);top:-4px;height:21px}.track i,.track b{transform-origin:left;animation:grow .4s cubic-bezier(.16,1,.3,1)}@keyframes grow{from{transform:scaleX(0)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}body:has(#output .stats) #page>section,body:has(#output .stats) .hero{display:none}#output:not(:has(.stats)) .card{border:0;box-shadow:none;background:none;padding:4px;color:var(--muted);font-size:14px}#output>.row h2{font-size:27px}#output .line>div:last-child{flex-shrink:0}
+@media(max-width:1120px){:root{--side:191px}header{padding-inline:10px}.brand{font-size:16px}main{padding-inline:24px}td:first-child,th:first-child{padding-left:15px;width:39px}td:last-child,th:last-child{padding-right:8px;width:94px}#settings{gap:20px;padding:24px}#settings>div+div{padding-left:20px}.pad{padding:21px}}
+@media(max-width:960px){header{position:static;width:auto;display:grid;grid-template-columns:1fr auto;padding:16px 22px 0;border-bottom:1px solid var(--line);gap:14px}.brand{justify-content:start}.saved{grid-column:2;grid-row:1;margin:0;padding:0}.rail{display:none}nav{grid-column:1/-1;grid-row:2;margin:0;display:flex;gap:0}nav button{flex:1;justify-content:center;gap:6px;border-radius:0;padding:12px 0;font-size:14px}nav .on{background:none;border-bottom:3px solid var(--p)}nav .on:after{display:none}main{margin:0;padding-top:30px}}
+@media(max-width:740px){main{padding:24px 14px}header{padding-inline:14px}.brand{gap:6px}.brand svg{width:27px}.saved{font-size:12px}nav button svg{width:16px}h1{font-size:25px}#intro p{font-size:14px}.hero{margin-bottom:20px}.head,.bottom,.pad,#settings,dialog{padding:16px}.head h2{font-size:17px}.head button{padding:7px 10px;font-size:14px}.head .row{gap:5px}.chip:before{margin-right:5px}.card{border-radius:10px}table,tbody{display:block}thead{display:none}tbody tr{border-top:1px solid var(--line);display:grid;grid-template-columns:27px minmax(0,1fr) auto;align-items:center;padding:14px 15px;gap:7px 2px}td,td:first-child,td:last-child{border:0;display:block;padding:0;width:auto}td:nth-child(1){grid-area:1/1}td:nth-child(2){grid-area:1/2}.subject{gap:7px}.icon{width:28px;height:28px}.icon svg{width:18px}td:nth-child(3){grid-area:2/2;color:var(--muted)}td:nth-child(4){grid-area:3/2;color:var(--muted)}td:nth-child(5){grid-area:3/3;color:var(--muted)}td:nth-child(6){grid-area:1/3}td[data-l]:before{content:attr(data-l)' ';font-size:12px}.actions{justify-content:end}.bottom{border-top:1px solid var(--line);gap:14px}.bottom .primary{width:100%}.bottom .row{gap:5px 13px}.grid:not(form .grid){grid-template-columns:minmax(0,1fr)}#settings>div+div{border-left:none;padding:18px 0 0;border-top:1px solid var(--line)}.stats{grid-template-columns:1fr 1fr;gap:20px}.stats>div{padding:0;border:0}.stats strong{font-size:21px}#output>.row h2{font-size:20px}#output .row>.chip,.chip{font-size:12px}#output .outline{padding-inline:9px;font-size:14px}.line{flex-wrap:wrap}.tabs{gap:5px}.tabs button{font-size:13px;padding:4px 7px}.tabs .icon{display:none}.summary .row{flex-wrap:wrap}.row.between{flex-wrap:wrap}.line .row{flex-shrink:1;flex-wrap:wrap}.choice{padding:12px}.stack{gap:14px}.actions button{min-height:40px}.saved svg{width:14px}}
+@media(max-width:360px){.brand{font-size:14px}.saved{font-size:11px}.saved span,nav svg{display:none}.head .chip{display:none}.grid{gap:12px}}
+.topic-line{display:grid;grid-template-columns:minmax(0,2fr) 1fr 1fr 145px;gap:12px;align-items:center;padding:10px;border-bottom:1px solid var(--line)}.topic-line:first-child{background:#f6f9fe}.topic-line>*{min-width:0;overflow-wrap:anywhere}form.topic-line{align-items:end}@media(max-width:740px){.topic-line{grid-template-columns:repeat(2,minmax(0,1fr))}.topic-line:first-child{display:none}form.topic-line>*:first-child,form.topic-line>*:last-child{grid-column:1/-1}}
+</style></head><body>
+<header><div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M2 6 16 11V32L2 27Z" fill="#1758e8"/><path d="M19 11 34 5V26L19 32Z" fill="#0f3eaf"/><path d="M8 2 21 6 29 3 15 21 15 13Z" fill="#70acff"/><path d="m11 17 5 5L29 8" stroke="white" stroke-width="3"/></svg>期末复习快速规划</div><nav aria-label="规划步骤"></nav><aside class="rail" id="rail"></aside><small class="saved" id="saved" role="status"></small></header>
+<main><div class="workspace"><section class="hero"><div id="intro"></div></section><div id="page"></div></div></main>
+<dialog id="modal"></dialog>
+<script>
+const $=s=>document.querySelector(s),esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const paths={list:'M4 5h16v16H4z M8 3v4m8-4v4M4 10h16m-12 5h3',plan:'M4 6h16M4 12h16M4 18h16M8 4v4m8 2v4m-6 2v4',chart:'M4 3v18h17M9 16v-5m5 5V6m5 10V9',check:'M3 12l6 6L21 5',plus:'M5 12h14M12 5v14',arrow:'M3 12h17m-7-7 7 7-7 7',edit:'M15 5l4 4M4 20l5-1L21 7l-4-4L5 15z',del:'M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',tree:'M9 3h6v5H9zM12 8v4M5 16v-4h14v4M2 16h6v5H2zm14 0h6v5h-6z',web:'M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0m0 0h20M12 2q-9 10 0 20 9-10 0-20',db:'M3 6a9 4 0 1 0 18 0 9 4 0 1 0-18 0v12a9 4 0 0 0 18 0V6M3 12a9 4 0 0 0 18 0',close:'M5 5l14 14M19 5 5 19'}
+function icon(k,w=18){return `<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[k]}"/></svg>`}
+const key='review-demo-v2'
+let state={time:180,goal:'B',courses:['数据结构','计算机网络','数据库'].map((name,i)=>({name,date:'2027-01-'+(11+i*2),credit:4-i*.5,weight:[60,70,50][i],active:true,usual:[70,65,80][i],score:[42,55,75][i],pass:60,items:[{name:['图论','子网划分','SQL 查询'][i],cost:[180,60,240][i],gain:[18,5,30][i]}]}))}
+try{state=JSON.parse(localStorage.getItem(key))||state}catch{}
+let courses=state.courses,current=0,subject=0,result=null,stale=false
+const selected=()=>courses.filter(c=>c.active),items=()=>selected().flatMap(c=>c.items),total=()=>items().reduce((s,x)=>s+x.cost,0)
+function syncRail(){
+ const count=selected().length
+ $('#rail').innerHTML=`<strong>本次规划</strong><p>已选 <b>${count}</b> 门考试<br>${items().length} 个知识点 · ${total()} 分钟</p>`
+}
+function save(change=true){
+ syncRail()
+ if(change){stale=stale||!!result;result=null}
+ try{localStorage.setItem(key,JSON.stringify(state));saved.innerHTML='<span class="green">'+icon('check',16)+'</span> 已保存到本机'}catch{saved.textContent='仅本次有效'}
+}
+const btn=(text,action,cls='')=>`<button type="button" class="${cls}" onclick="${action}">${text}</button>`,next=(t,a)=>btn(t+' '+icon('arrow'),a,'primary'),tool=(k,t,a)=>`<button type="button" aria-label="${t}" title="${t}" onclick="${a}">${icon(k)}</button>`
+function badge(i){let n=i%3;return `<span class="icon" style="color:${['#1753ce','#117965','#bd600c'][n]};background:${['#e6efff','#dcf6ee','#fff0da'][n]}">${icon(['tree','web','db'][n],22)}</span>`}
+function go(n){
+ current=n
+ $('nav').innerHTML=['考试清单','准备规划','查看方案'].map((t,i)=>btn(icon(['list','plan','chart'][i])+t,'go('+i+')',n===i?'on':'')).join('')
+ $('nav .on').setAttribute('aria-current','step')
+ window.scrollTo(0,0)
+ intro.innerHTML=`<h1>${['今晚复习哪几门？','准备复习内容','设置时间与目标'][n]}</h1><p>${['考试按日期排列，勾选要加入今晚计划的科目。','为每门课填写平时估分、卷面估分和知识点，再设置时间与目标。','调整可用时间或规划目标，看看哪些知识点值得优先复习。'][n]}</p>`
+ if(n===0)list()
+ else if(!selected().length)page.innerHTML='<div class="card empty">请先选择至少一门考试'+btn('返回考试清单','go(0)','outline')+'</div>'
+ else if(n===1)prepare()
+ else plan()
+}
+function list(){
+ page.innerHTML=`<section class="card"><div class="head"><div class="row"><h2>我的考试</h2><span class="chip">${courses.length} 门</span></div>${btn(icon('plus')+'新增考试','edit()','outline')}</div>
+ ${courses.length?`<table><thead><tr><th><input aria-label="全选" type="checkbox" onchange="courses.forEach(c=>c.active=this.checked);save();list()" ${selected().length===courses.length?'checked':''}></th><th>科目名</th><th>考试日期 ↑</th><th>学分</th><th>期末占比</th><th>操作</th></tr></thead><tbody>${courses.map((c,i)=>`<tr><td><input aria-label="选择${esc(c.name)}" type="checkbox" ${c.active?'checked':''} onchange="courses[${i}].active=this.checked;save();list()"></td><td><div class="subject">${badge(i)}${esc(c.name)}</div></td><td>${c.date}</td><td data-l="学分">${c.credit}</td><td data-l="期末占比">${c.weight}%</td><td><div class="actions">${tool('edit','编辑考试','edit('+i+')')+tool('del','删除考试','removeEntry('+i+')')}</div></td></tr>`).join('')}</tbody></table>`:'<div class="empty">还没有考试，点击「新增考试」录入第一门。</div>'}
+ <div class="bottom"><div class="row"><strong>已选 <b>${selected().length}</b> 门</strong><small>${selected().length?'取消勾选会保留复习内容':'请先选择至少一门考试'}</small></div>${next('开始规划','go(1)')}</div></section>`
+ const all=$('thead input')
+ if(all)all.indeterminate=selected().length>0&&selected().length<courses.length
+ $('.bottom .primary').disabled=!selected().length
+ if(!total())return
+ const colors=['#2159d9','#108974','#d48a25','#6955ba']
+ const breakdown=selected().map(c=>({name:esc(c.name),minutes:c.items.reduce((a,x)=>a+x.cost,0)})).filter(c=>c.minutes)
+ page.insertAdjacentHTML('beforeend',`<section class="summary"><div class="row between"><h3>所选科目复习量</h3><small>${items().length} 个知识点 · 共 ${total()} 分钟</small></div><div aria-hidden="true" class="composition">${breakdown.map((c,i)=>`<i style="flex:${c.minutes};background:${colors[i%4]}"></i>`).join('')}</div><div class="legend">${breakdown.map((c,i)=>`<span><i style="background:${colors[i%4]}"></i>${c.name}　${c.minutes} 分钟</span>`).join('')}</div></section>`)
+}
+function field(k,t,v,type='number',min=0,max=Number.MAX_SAFE_INTEGER,step=1){
+ return `<label>${t}<input required name="${k}" value="${esc(v)}" type="${type}" ${type==='number'?`min="${min}" max="${max}" step="${step}"`:''}><span class="error"></span></label>`
+}
+function openForm(title,body,action,fn,danger=false){
+ modal.innerHTML=`<form novalidate><div class="row between"><h2>${title}</h2>${tool('close','关闭','modal.close()')}</div>${body}<div class="row end">${btn('取消','modal.close()')}<button class="primary" ${danger?'style="background:#b33546"':''}>${action}</button></div></form>`
+ modal.querySelector('form').onsubmit=e=>{
+ e.preventDefault();let data={},bad=false
+ for(let el of e.target.querySelectorAll('input')){
+ let v=el.value.trim(),err=!v?'此项必填':!el.validity.valid?(el.type==='date'?'请选择有效日期':el.step==='any'?'请输入有效数值':'请输入范围内的整数'):''
+ if(el.name==='credit'&&+v<=0)err='学分必须大于 0'
+ el.nextElementSibling.textContent=err
+ if(err)bad=true
+ data[el.name]=el.type==='number'?+v:v
+ }
+ if(!bad){let error=fn(data);if(error){modal.querySelector('.error').textContent=error;return}modal.close();save();go(current)}
+ }
+ modal.showModal()
+}
+function edit(i){
+ let c=courses[i]||{pass:60,usual:75,active:false,items:[]}
+ openForm((courses[i]?'编辑':'新增')+'考试',field('name','科目名',c.name,'text')+field('date','考试日期',c.date,'date')+'<div class="grid">'+field('credit','科目学分',c.credit,'number',0,1e308,'any')+field('weight','期末占总评比例 (%)',c.weight,'number',0,100,'any')+'</div>','保存考试',d=>{
+ if(courses.some(x=>x!==c&&x.name===d.name))return '已有同名科目'
+ Object.assign(c,d);if(!courses[i])courses.push(c)
+ courses.sort((a,b)=>a.date.localeCompare(b.date))
+ })
+}
+function removeEntry(i,topic=false){
+ let arr=topic?selected()[subject].items:courses,x=arr[i]
+ openForm(topic?'删除知识点？':'删除考试？',`<p class="break">确认删除「${esc(x.name)}」${topic?'':'及关联的 '+x.items.length+' 个知识点'}？删除后无法恢复。</p>`,'确认删除',()=>{arr.splice(i,1)},true)
+}
+function topic(i){
+ const arr=selected()[subject].items,x=arr[i]||{}
+ const list=$('#topic-list')
+ const row=document.createElement('form')
+ row.className='topic-line'
+ row.innerHTML=field('name','知识点名称',x.name,'text')+field('cost','耗时（分钟）',x.cost,'number',1)+field('gain','预计增益（分）',x.gain,'number',1,100)+'<div class="row"><button class="primary">保存</button><button type="button" onclick="prepare()">取消</button></div>'
+ page.querySelectorAll('button').forEach(b=>b.disabled=true)
+ if(arr[i])list.children[i+1].replaceWith(row);else list.append(row)
+ row.elements.namedItem('name').focus()
+ row.onkeydown=e=>{if(e.key==='Escape')prepare()}
+ row.onsubmit=e=>{
+  e.preventDefault()
+  const data=new FormData(row),name=data.get('name').trim()
+  if(!name||arr.some(t=>t!==x&&t.name===name)){row.querySelector('.error').textContent='请输入不重复的名称';return}
+  Object.assign(x,{name,cost:+data.get('cost'),gain:+data.get('gain')})
+  if(!arr[i])arr.push(x)
+  save();prepare()
+ }
+}
+function prepare(){
+ if(!selected()[subject])subject=0
+ let c=selected()[subject]
+ c.usual??=75
+ page.innerHTML=`<div class="tabs">${selected().map((s,i)=>btn(badge(courses.indexOf(s))+esc(s.name),'subject='+i+';prepare()',i===subject?'on':'')).join('')}</div>
+ <section class="card"><div class="pad stack"><div class="grid">${field('usual','平时估分（默认 75 分）',c.usual,'number',0,100,'any')+field('score','当前卷面估分（0–100）',c.score,'number',0,100)+field('pass','总评及格线（1–100）',c.pass,'number',1,100,'any')}</div><small>期末占 ${c.weight}%，总评达线即可获得 ${c.credit} 学分。</small>
+ <div class="row between"><h2>本门课的知识点</h2>${btn(icon('plus')+'添加知识点','topic()','outline')}</div>
+ <div id="topic-list"><div class="topic-line"><small>知识点名称</small><small>耗时（分钟）</small><small>预计增益（分）</small><small>操作</small></div>${c.items.map((x,i)=>`<div class="topic-line"><strong>${esc(x.name)}</strong><span>${x.cost}</span><b class="green">+${x.gain}</b><div class="actions">${tool('edit','编辑知识点','topic('+i+')')+tool('del','删除知识点','removeEntry('+i+',true)')}</div></div>`).join('')}</div>
+ </div><div class="bottom"><div>${selected().length} 门科目 · ${items().length} 个知识点　共 <b>${total()}</b> 分钟</div>${next('设置时间与目标','go(2)')}</div></section>`
+ for(let el of page.querySelectorAll('input'))el.oninput=()=>{
+ let ok=el.validity.valid
+ c[el.name]=ok?+el.value:null;el.nextElementSibling.textContent=ok?'':'请在指定范围内填写有效成绩';save()
+ }
+}
+const tidy=n=>Number(n.toFixed(12))
+const grade=(c,score)=>tidy((c.usual*(100-c.weight)+score*c.weight)/100)
+function compare(a,b){
+ let gain=a.g-b.g,pass=a.p-b.p
+ return (state.goal==='A'?gain||pass:pass||gain)||b.t-a.t
+}
+// 科内按封顶后的增益保留最短耗时，再按总耗时合并各科。
+function solve(){
+ let dp=new Map([[0,{t:0,g:0,p:0,set:[]}]])
+ for(let c of selected()){
+ let options=new Map([[0,{g:0,t:0,set:[]}]])
+ for(let x of c.items){
+ const before=[...options.values()].sort((a,b)=>b.g-a.g)
+ const parts=new Map()
+ for(let gain=1;gain<=x.gain;gain++){
+ const cost=Number((BigInt(gain)*BigInt(x.cost)+BigInt(x.gain-1))/BigInt(x.gain))
+ if(cost<=state.time)parts.set(cost,{x,cost,gain})
+ }
+ for(let a of before)for(let part of parts.values()){
+ let g=Math.min(100-c.score,a.g+part.gain),t=a.t+part.cost
+ if(t<=state.time&&(!options.has(g)||options.get(g).t>t))options.set(g,{g,t,set:[...a.set,part]})
+ }
+ }
+ let merged=new Map()
+ const choices=[...options.values()].sort((a,b)=>a.g-b.g)
+ for(let b of choices)for(let a of dp.values()){
+ let t=a.t+b.t;if(t>state.time)continue
+ let v={t,g:tidy(a.g+b.g*c.credit*c.weight/100),p:tidy(a.p+(grade(c,c.score+b.g)>=c.pass?c.credit:0)),set:a.set.concat(b.set)}
+ if(!merged.has(t)||compare(v,merged.get(t))>0)merged.set(t,v)
+ }
+ dp=merged
+ }
+ return [...dp.values()].reduce((a,b)=>compare(b,a)>0?b:a)
+}
+function plan(){
+ page.innerHTML=`<section class="card"><div class="pad grid" id="settings"><div class="stack" style="align-content:start"><h2>今晚可用时间</h2><div class="big">${field('time','时间预算（分钟）',state.time)}</div><div>${selected().length} 门科目 · ${items().length} 个知识点，共需 ${total()} 分钟<div id="delta"></div></div></div>
+ <div class="stack"><h2>选择规划目标</h2><div id="choices" class="stack"></div></div></div>
+ <div class="bottom">${btn('← 修改复习内容','go(1)')}${next(stale||result?'重新计算':'生成复习方案','calculate(this)')}</div></section><div id="output" style="margin-top:20px" aria-live="polite"></div>`
+ let el=$('[name=time]')
+ el.oninput=()=>{state.time=el.validity.valid?+el.value:null;save();refresh()}
+ refresh()
+}
+function choose(g){if(g!==state.goal){state.goal=g;save();refresh()}}
+function refresh(){
+ let d=total()-state.time
+ delta.className=d>0?'warn':'green'
+ delta.textContent=state.time==null?'请输入非负整数分钟':d>0?'超出预算 '+d+' 分钟，需做取舍。':d<0?'富余 '+(-d)+' 分钟':'时间刚好够用'
+ choices.innerHTML=['A','B'].map((g,i)=>btn(`<i>${g}</i><span>${i?'获得学分最大化':'加权成绩最大化'}<small>${i?'先比获得学分，再比加权收益。':'先比加权收益，再比获得学分。'}</small></span>${state.goal===g?icon('check'):''}`,"choose('"+g+"')",'choice '+(state.goal===g?'on':''))).join('')
+ $('.bottom .primary').innerHTML=(result||stale?'重新计算':'生成复习方案')+icon('arrow')
+ let missing=selected().findIndex(c=>c.usual==null||c.score==null||c.pass==null)
+ output.innerHTML=result?report():`<div class="card pad row between"><span class="break">${stale?'原方案已失效，请重新计算。 ':''}${!items().length?'请先添加知识点。':missing>=0?'请补全「'+esc(selected()[missing].name)+'」的平时估分、估分和总评及格线。':'可部分复习。每项按投入时间比例估算增益，向下取整。同等效果优先省时。'}</span>${!items().length||missing>=0?btn('去填写','subject='+Math.max(0,missing)+';go(1)','outline'):''}</div>`
+}
+function calculate(b){
+ if(state.time==null){$('[name=time]').focus();return}
+ if(!items().length||selected().some(c=>c.usual==null||c.score==null||c.pass==null)){output.scrollIntoView({block:'center'});return}
+ b.disabled=true;b.textContent='计算中…'
+ setTimeout(()=>{if(!b.isConnected)return;b.disabled=false;if(state.time==null){refresh();return}page.querySelector("section").style.display="";document.querySelector(".hero").style.display="";result=solve();stale=false;refresh();window.scrollTo(0,0)},160)
+}
+function adjust(){
+ page.querySelector('section').style.display='block' 
+ document.querySelector('.hero').style.display='block'
+ window.scrollTo(0,0)
+ $('[name=time]').select()
+}
+function report(){
+ let {t,g,p,set}=result
+ const credits=tidy(selected().reduce((n,c)=>n+c.credit,0)),original=tidy(selected().reduce((n,c)=>n+(grade(c,c.score)>=c.pass?c.credit:0),0))
+ const allocations=new Map(set.map(a=>[a.x,a]))
+ function group(yes){
+ let rows=selected().flatMap(c=>c.items.filter(x=>allocations.has(x)===yes).map(x=>{
+ const a=allocations.get(x),partial=a?.cost<x.cost
+ return `<div class="line row between"><div><strong>${esc(x.name)}</strong><br><small>${esc(c.name)}${partial?'（部分复习）':''}</small></div><div>${partial?a.cost+' / ':''}${x.cost} 分钟　<b class="${yes?'green':'sub'}">+${a?.gain??x.gain} 分</b></div></div>`}))
+ return `<h3 class="${yes?'green':'sub'}">${yes?'推荐复习':'暂缓'}　${rows.length} 项</h3>${rows.join('')||'<small>'+(yes?'当前预算内无法再提高预计成绩。':'没有暂缓项')+'</small>'}`
+ }
+ return `<div class="row between" style="margin:24px 0 14px"><h2>复习方案　<span class="chip">${state.goal==='A'?'A · 加权成绩最大化':'B · 获得学分最大化'}</span></h2>${btn('调整并重算',"adjust()", 'outline')}</div>
+ <div class="card pad stats">${['已用时间','剩余时间','加权平均分提升','预计获得学分'].map((l,i)=>`<div><small>${l}</small><strong class="${i>=2?'accent':''}">${[t+' 分钟',state.time-t+' 分钟','+'+Number((g/credits).toFixed(4))+' 分',p+' / '+credits][i]}</strong><small>${i===2?'加权收益 '+g:i===3?'新增 '+tidy(p-original)+' 学分':''}</small></div>`).join('')}</div>
+ <div class="grid"><div class="card pad stack">${group(true)+group(false)}<small>部分复习显示分配时间 / 完整耗时，增益按比例向下取整。暂缓项不计入总分。</small></div>
+ <div class="card pad stack"><h3>当前总评 → 预计总评</h3><small><span style="color:#87affc">■</span> 当前总评　<span class="stripe">　</span> 实际增益　┃ 及格线</small>
+ ${selected().map(c=>{let score=Math.min(100,c.score+c.items.reduce((s,x)=>s+(allocations.get(x)?.gain??0),0)),start=grade(c,c.score),end=grade(c,score)
+ return `<div class="break"><div class="row between"><b>${esc(c.name)}</b><small>及格线 ${c.pass}　${start} → <b class="${end>=c.pass?'green':'danger'}">${end}</b></small></div><div class="track"><i style="width:${start}%"></i><b style="left:${start}%;width:${end-start}%"></b><em style="left:${c.pass}%"></em></div><small>卷面 ${c.score} → ${score}　获得 ${end>=c.pass?c.credit:0} 学分</small></div>`}).join('')}<small>加权收益 = 各科总评提升乘以学分后求和。</small></div></div>`
+}
+save(false);go(0)
+</script></body></html>
